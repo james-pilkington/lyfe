@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "Lyfe",
+    "slug": "lyfe",
+    "scheme": "lyfe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "platforms": [
+      "ios",
+      "web"
+    ],
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "bundleIdentifier": "com.lyfe.app",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Used to capture photos for your productivity entries.",
+        "NSPhotoLibraryUsageDescription": "Used to attach photos to your productivity entries.",
+        "CFBundleURLTypes": [
+          {
+            "CFBundleURLSchemes": [
+              "com.googleusercontent.apps.912646176055-iia4e2vltosdenhb9djd58gd7of76t37"
+            ]
+          },
+          {
+            "CFBundleURLSchemes": [
+              "com.googleusercontent.apps.912646176055-iia4e2vltosdenhb9djd58gd7of76t37"
+            ]
+          }
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png",
+      "name": "Lyfe",
+      "shortName": "Lyfe",
+      "lang": "en",
+      "themeColor": "#ffffff",
+      "backgroundColor": "#ffffff",
+      "description": "Your all-in-one productivity tracker."
+    },
+    "extra": {
+      "eas": {
+        "projectId": "139489c1-a0be-4352-835c-0d3ef975167e"
+      }
+    },
+    "plugins": [
+      "expo-dev-client",
+      "expo-web-browser"
+    ],
+    "owner": "pilky100"
+  }
+}
