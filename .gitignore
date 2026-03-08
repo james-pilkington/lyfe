@@ -33,6 +33,9 @@ yarn-error.*
 # local env files
 .env*.local
 
+# secrets
+src/config/firebaseConfig.ts
+
 # typescript
 *.tsbuildinfo
 
