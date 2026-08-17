@@ -11,7 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { X } from 'lucide-react-native';
 
 interface Props {
   visible: boolean;
@@ -65,7 +65,7 @@ export function StepsModal({ visible, currentSteps, currentActiveCalories, onClo
             <View style={styles.header}>
               <Text style={styles.title}>Log Activity</Text>
               <TouchableOpacity onPress={onClose} hitSlop={12}>
-                <Ionicons name="close" size={24} color="#64748b" />
+                <X size={24} color="#64748b" />
               </TouchableOpacity>
             </View>
 

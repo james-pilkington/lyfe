@@ -35,6 +35,16 @@
             "CFBundleURLSchemes": [
               "com.googleusercontent.apps.912646176055-iia4e2vltosdenhb9djd58gd7of76t37"
             ]
+          },
+          {
+            "CFBundleURLSchemes": [
+              "com.googleusercontent.apps.912646176055-iia4e2vltosdenhb9djd58gd7of76t37"
+            ]
+          },
+          {
+            "CFBundleURLSchemes": [
+              "com.googleusercontent.apps.912646176055-iia4e2vltosdenhb9djd58gd7of76t37"
+            ]
           }
         ],
         "ITSAppUsesNonExemptEncryption": false
@@ -59,6 +69,13 @@
       "expo-dev-client",
       "expo-web-browser"
     ],
-    "owner": "pilky100"
+    "owner": "pilky100",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/139489c1-a0be-4352-835c-0d3ef975167e"
+    },
+    "android": {}
   }
 }

@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { CheckCircle, CheckCircle2, ChevronRight, Heart, Dumbbell } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { TabId } from '../navigation/TabBar';
@@ -185,17 +185,17 @@ export function HomeScreen({ onNavigate }: Props) {
         >
           <View style={styles.cardHeader}>
             <View style={[styles.cardIconWrap, { backgroundColor: '#eef2ff' }]}>
-              <Ionicons name="checkmark-circle-outline" size={18} color="#6366f1" />
+              <CheckCircle size={18} color="#6366f1" />
             </View>
             <Text style={styles.cardLabel}>Tasks Today</Text>
-            <Ionicons name="chevron-forward" size={15} color="#cbd5e1" />
+            <ChevronRight size={15} color="#cbd5e1" />
           </View>
 
           {tasksPending.length === 0 && tasksDoneToday.length === 0 ? (
             <Text style={styles.emptyHint}>No tasks due today</Text>
           ) : tasksPending.length === 0 ? (
             <View style={styles.inlineRow}>
-              <Ionicons name="checkmark-circle" size={22} color="#10b981" />
+              <CheckCircle size={22} color="#10b981" />
               <Text style={[styles.subText, { color: '#10b981', fontWeight: '600' }]}>
                 All {tasksDoneToday.length} task{tasksDoneToday.length !== 1 ? 's' : ''} done — great work!
               </Text>
@@ -237,7 +237,7 @@ export function HomeScreen({ onNavigate }: Props) {
             activeOpacity={0.82}
           >
             <View style={[styles.cardIconWrap, { backgroundColor: '#fdf4ff', marginBottom: 10 }]}>
-              <Ionicons name="checkmark-done-circle-outline" size={18} color="#8b5cf6" />
+              <CheckCircle2 size={18} color="#8b5cf6" />
             </View>
             <Text style={styles.cardLabel}>Habits</Text>
             <Text style={styles.halfBig}>
@@ -272,7 +272,7 @@ export function HomeScreen({ onNavigate }: Props) {
             activeOpacity={0.82}
           >
             <View style={[styles.cardIconWrap, { backgroundColor: '#fff1f2', marginBottom: 10 }]}>
-              <Ionicons name="heart-outline" size={18} color="#ef4444" />
+              <Heart size={18} color="#ef4444" />
             </View>
             <Text style={styles.cardLabel}>Weight</Text>
             {currentWeight != null ? (
@@ -308,10 +308,10 @@ export function HomeScreen({ onNavigate }: Props) {
         >
           <View style={styles.cardHeader}>
             <View style={[styles.cardIconWrap, { backgroundColor: '#f0fdf4' }]}>
-              <Ionicons name="barbell-outline" size={18} color="#10b981" />
+              <Dumbbell size={18} color="#10b981" />
             </View>
             <Text style={styles.cardLabel}>Workout</Text>
-            <Ionicons name="chevron-forward" size={15} color="#cbd5e1" />
+            <ChevronRight size={15} color="#cbd5e1" />
           </View>
 
           {todayWorkouts.length > 0 ? (
@@ -331,7 +331,7 @@ export function HomeScreen({ onNavigate }: Props) {
                 </View>
               ))}
               <View style={[styles.inlineRow, { marginTop: 8 }]}>
-                <Ionicons name="checkmark-circle" size={16} color="#10b981" />
+                <CheckCircle size={16} color="#10b981" />
                 <Text style={[styles.subText, { color: '#10b981' }]}>Workout logged today</Text>
               </View>
             </>

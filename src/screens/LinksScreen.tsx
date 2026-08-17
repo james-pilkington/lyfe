@@ -11,7 +11,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { FolderOpen, XCircle, Plus, Search, Grid, PlusCircle, Pencil, Trash2 } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import { WorkLink, LinkSection } from '../types';
@@ -92,7 +92,7 @@ function LinkTile({
           iconChar.length <= 2 && iconChar.codePointAt(0)! > 127 ? (
             <Text style={[tile.icon, { fontSize: size * 0.36 }]}>{iconChar}</Text>
           ) : (
-            <Ionicons name="folder-open-outline" size={size * 0.36} color={fg} />
+            <FolderOpen size={size * 0.36} color={fg} />
           )
         ) : (
           <Text style={[tile.icon, { color: fg, fontSize: size * 0.36 }]}>{iconChar}</Text>
@@ -106,7 +106,7 @@ function LinkTile({
 
         {editMode && (
           <TouchableOpacity style={tile.deleteBadge} onPress={onDelete} hitSlop={4}>
-            <Ionicons name="close-circle" size={18} color="#ef4444" />
+            <XCircle size={18} color="#ef4444" />
           </TouchableOpacity>
         )}
       </TouchableOpacity>
@@ -123,7 +123,7 @@ function AddTile({ size, onPress }: { size: number; onPress: () => void }) {
         onPress={onPress}
         activeOpacity={0.75}
       >
-        <Ionicons name="add" size={size * 0.36} color="#6366f1" />
+        <Plus size={size * 0.36} color="#6366f1" />
       </TouchableOpacity>
       <Text style={[tile.label, tile.addLabel, { width: size }]}>Add</Text>
     </View>
@@ -148,7 +148,7 @@ function SearchRow({
     <TouchableOpacity style={row.container} onPress={onPress} activeOpacity={0.7}>
       <View style={[row.icon, { backgroundColor: bg }]}>
         {link.isFolder ? (
-          <Ionicons name="folder-open-outline" size={18} color={fg} />
+          <FolderOpen size={18} color={fg} />
         ) : (
           <Text style={[row.iconText, { color: fg }]}>{iconChar}</Text>
         )}
@@ -162,7 +162,7 @@ function SearchRow({
         ) : null}
       </View>
       <TouchableOpacity onPress={onEdit} hitSlop={8} style={row.editBtn}>
-        <Ionicons name="create-outline" size={16} color="#94a3b8" />
+        <Pencil size={16} color="#94a3b8" />
       </TouchableOpacity>
     </TouchableOpacity>
   );
@@ -201,10 +201,10 @@ function SectionGroup({
         {editMode && (
           <View style={sec.headerActions}>
             <TouchableOpacity onPress={onEditSection} hitSlop={8} style={sec.iconBtn}>
-              <Ionicons name="pencil-outline" size={15} color="#64748b" />
+              <Pencil size={15} color="#64748b" />
             </TouchableOpacity>
             <TouchableOpacity onPress={onDeleteSection} hitSlop={8} style={sec.iconBtn}>
-              <Ionicons name="trash-outline" size={15} color="#ef4444" />
+              <Trash2 size={15} color="#ef4444" />
             </TouchableOpacity>
           </View>
         )}
@@ -411,7 +411,7 @@ export function LinksScreen() {
       {/* ── Toolbar ──────────────────────────────────────────────── */}
       <View style={styles.toolbar}>
         <View style={styles.searchBar}>
-          <Ionicons name="search-outline" size={16} color="#94a3b8" />
+          <Search size={16} color="#94a3b8" />
           <TextInput
             style={styles.searchInput}
             value={search}
@@ -447,7 +447,7 @@ export function LinksScreen() {
         >
           {searchResults.length === 0 ? (
             <View style={styles.emptyState}>
-              <Ionicons name="search-outline" size={40} color="#cbd5e1" />
+              <Search size={40} color="#cbd5e1" />
               <Text style={styles.emptyTitle}>No results</Text>
               <Text style={styles.emptyHint}>Try a different search term.</Text>
             </View>
@@ -473,7 +473,7 @@ export function LinksScreen() {
           <View style={styles.flatGridCard}>
             {rootLinks.length === 0 && (
               <View style={styles.emptyState}>
-                <Ionicons name="apps-outline" size={48} color="#cbd5e1" />
+                <Grid size={48} color="#cbd5e1" />
                 <Text style={styles.emptyTitle}>No links yet</Text>
                 <Text style={styles.emptyHint}>Tap Add to save your first link or folder.</Text>
               </View>
@@ -504,7 +504,7 @@ export function LinksScreen() {
                 onPress={() => { setEditingSection(null); setShowSectionModal(true); }}
                 activeOpacity={0.7}
               >
-                <Ionicons name="add-circle-outline" size={16} color="#6366f1" />
+                <PlusCircle size={16} color="#6366f1" />
                 <Text style={styles.newSectionText}>New Section</Text>
               </TouchableOpacity>
             </View>
@@ -566,7 +566,7 @@ export function LinksScreen() {
               onPress={() => { setEditingSection(null); setShowSectionModal(true); }}
               activeOpacity={0.7}
             >
-              <Ionicons name="add-circle-outline" size={16} color="#6366f1" />
+              <PlusCircle size={16} color="#6366f1" />
               <Text style={styles.newSectionText}>New Section</Text>
             </TouchableOpacity>
           </View>

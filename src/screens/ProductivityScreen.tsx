@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Check, Repeat, CheckCircle, CheckCircle2, ChevronUp, ChevronDown, Plus } from 'lucide-react-native';
 import { Timestamp } from 'firebase/firestore';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
@@ -94,7 +94,7 @@ function TaskRow({
       {/* Checkbox */}
       <TouchableOpacity style={styles.checkbox} onPress={onComplete} hitSlop={8} activeOpacity={0.6}>
         <View style={[styles.circle, isDone && styles.circleChecked]}>
-          {isDone && <Ionicons name="checkmark" size={13} color="#fff" />}
+          {isDone && <Check size={13} color="#fff" />}
         </View>
       </TouchableOpacity>
 
@@ -105,7 +105,7 @@ function TaskRow({
             {task.title}
           </Text>
           {isRecurring && (
-            <Ionicons name="repeat-outline" size={13} color="#94a3b8" style={{ marginLeft: 4 }} />
+            <Repeat size={13} color="#94a3b8" style={{ marginLeft: 4 }} />
           )}
         </View>
 
@@ -229,7 +229,7 @@ export function ProductivityScreen() {
       <View style={styles.toolbar}>
         <Text style={styles.screenTitle}>Tasks</Text>
         <TouchableOpacity style={styles.addBtn} onPress={openAdd} activeOpacity={0.8}>
-          <Ionicons name="add" size={18} color="#fff" />
+          <Plus size={18} color="#fff" />
           <Text style={styles.addBtnText}>New Task</Text>
         </TouchableOpacity>
       </View>
@@ -244,7 +244,7 @@ export function ProductivityScreen() {
         {/* Empty state */}
         {activeTasks.length === 0 && completedTasks.length === 0 && (
           <View style={styles.emptyState}>
-            <Ionicons name="checkmark-circle-outline" size={48} color="#cbd5e1" />
+            <CheckCircle size={48} color="#cbd5e1" />
             <Text style={styles.emptyTitle}>No tasks yet</Text>
             <Text style={styles.emptyHint}>Tap "New Task" to add your first one.</Text>
           </View>
@@ -273,7 +273,7 @@ export function ProductivityScreen() {
               activeOpacity={0.7}
             >
               <View style={styles.completedHeaderLeft}>
-                <Ionicons name="checkmark-circle" size={16} color="#10b981" />
+                <CheckCircle size={16} color="#10b981" />
                 <Text style={styles.completedHeaderText}>Completed</Text>
                 {doneTasks.length > 0 && (
                   <View style={styles.completedCount}>
@@ -281,11 +281,7 @@ export function ProductivityScreen() {
                   </View>
                 )}
               </View>
-              <Ionicons
-                name={completedExpanded ? 'chevron-up' : 'chevron-down'}
-                size={16}
-                color="#64748b"
-              />
+              {completedExpanded ? <ChevronUp size={16} color="#64748b" /> : <ChevronDown size={16} color="#64748b" />}
             </TouchableOpacity>
 
             {completedExpanded && (

@@ -10,7 +10,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { FolderOpen, X, XCircle, Plus } from 'lucide-react-native';
 import { WorkLink } from '../../types';
 import { getTileColor } from './tileColors';
 
@@ -90,7 +90,7 @@ export function FolderModal({
                 {folder.icon ? (
                   <Text style={styles.folderIconText}>{folder.icon}</Text>
                 ) : (
-                  <Ionicons name="folder-open-outline" size={18} color={folderFg} />
+                  <FolderOpen size={18} color={folderFg} />
                 )}
               </View>
               <Text style={styles.headerTitle} numberOfLines={1}>{folder.title}</Text>
@@ -106,7 +106,7 @@ export function FolderModal({
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={onClose} hitSlop={12} style={{ marginLeft: 8 }}>
-                <Ionicons name="close" size={24} color="#64748b" />
+                <X size={24} color="#64748b" />
               </TouchableOpacity>
             </View>
           </View>
@@ -136,7 +136,7 @@ export function FolderModal({
                         onPress={() => onDeleteChild(child.id)}
                         hitSlop={4}
                       >
-                        <Ionicons name="close-circle" size={20} color="#ef4444" />
+                        <XCircle size={20} color="#ef4444" />
                       </TouchableOpacity>
                     )}
                   </TouchableOpacity>
@@ -154,7 +154,7 @@ export function FolderModal({
                 onPress={onAddChild}
                 activeOpacity={0.75}
               >
-                <Ionicons name="add" size={tileSize * 0.35} color="#6366f1" />
+                <Plus size={tileSize * 0.35} color="#6366f1" />
               </TouchableOpacity>
               <Text style={[tile.label, tile.addLabel, { width: tileSize }]}>Add Link</Text>
             </View>

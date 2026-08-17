@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Scale, Footprints, Flame, Trophy, Activity, Dumbbell, Bike, Pencil, Trash2, PlusCircle, ChevronLeft, ChevronRight, Apple } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
 import { HealthMetric, FoodLog, Workout } from '../types';
 import { getMetricForDate, logWeight, logFood, logSteps } from '../services/healthMetrics.service';
@@ -65,9 +65,9 @@ function GoalBar({ ratio, color }: { ratio: number; color: string }) {
 }
 
 function GoalRow({
-  icon, iconColor, iconBg, label, current, goal, unit, color, lossMode,
+  icon, iconBg, label, current, goal, unit, color, lossMode,
 }: {
-  icon: string; iconColor: string; iconBg: string;
+  icon: React.ReactNode; iconBg: string;
   label: string; current: number | null; goal: number | null; unit: string; color: string;
   lossMode?: boolean; // for weight-loss goals: lower current = better
 }) {
@@ -105,7 +105,7 @@ function GoalRow({
   return (
     <View style={styles.goalRow}>
       <View style={[styles.goalIcon, { backgroundColor: iconBg }]}>
-        <Ionicons name={icon as any} size={15} color={iconColor} />
+        {icon}
       </View>
       <View style={styles.goalRowContent}>
         <View style={styles.goalRowTop}>
@@ -135,16 +135,16 @@ function WorkoutCard({
       <View style={styles.workoutCardHeader}>
         <View style={styles.workoutTitleRow}>
           <View style={[styles.workoutBadge, isStrength ? styles.badgeStrength : styles.badgeCardio]}>
-            <Ionicons name={isStrength ? 'barbell-outline' : 'bicycle-outline'} size={12} color="#fff" />
+            {isStrength ? <Dumbbell size={12} color="#fff" /> : <Bike size={12} color="#fff" />}
           </View>
           <Text style={styles.workoutName} numberOfLines={1}>{workout.name}</Text>
         </View>
         <View style={styles.workoutActions}>
           <TouchableOpacity onPress={onEdit} hitSlop={8} style={styles.workoutActionBtn}>
-            <Ionicons name="create-outline" size={15} color="#6366f1" />
+            <Pencil size={15} color="#6366f1" />
           </TouchableOpacity>
           <TouchableOpacity onPress={onDelete} hitSlop={8} style={styles.workoutActionBtn}>
-            <Ionicons name="trash-outline" size={15} color="#94a3b8" />
+            <Trash2 size={15} color="#94a3b8" />
           </TouchableOpacity>
         </View>
       </View>
@@ -326,7 +326,7 @@ export function HealthScreen() {
       {/* ── Date navigator ───────────────────────────────── */}
       <View style={styles.dateNav}>
         <TouchableOpacity onPress={() => shiftDate(-1)} hitSlop={12} style={styles.navBtn}>
-          <Ionicons name="chevron-back" size={20} color="#0f172a" />
+          <ChevronLeft size={20} color="#0f172a" />
         </TouchableOpacity>
         <Text style={styles.dateLabel}>{formatDate(selectedDate, today)}</Text>
         <TouchableOpacity
@@ -335,7 +335,7 @@ export function HealthScreen() {
           style={styles.navBtn}
           disabled={isToday}
         >
-          <Ionicons name="chevron-forward" size={20} color={isToday ? '#cbd5e1' : '#0f172a'} />
+          <ChevronRight size={20} color={isToday ? '#cbd5e1' : '#0f172a'} />
         </TouchableOpacity>
       </View>
 
@@ -356,7 +356,7 @@ export function HealthScreen() {
             <View style={styles.cardHeader}>
               <View style={styles.cardTitleRow}>
                 <View style={[styles.iconCircle, { backgroundColor: '#ede9fe' }]}>
-                  <Ionicons name="trophy-outline" size={18} color="#6366f1" />
+                  <Trophy size={18} color="#6366f1" />
                 </View>
                 <Text style={styles.cardTitle}>Goals</Text>
               </View>
@@ -366,18 +366,18 @@ export function HealthScreen() {
             </View>
 
             <GoalRow
-              icon="scale-outline" iconColor="#10b981" iconBg="#dcfce7"
+              icon={<Scale size={15} color="#10b981" />} iconBg="#dcfce7"
               label="Weight" unit="lbs" color="#10b981"
               current={weight} goal={goals.targetWeight ?? null}
               lossMode
             />
             <GoalRow
-              icon="walk-outline" iconColor="#10b981" iconBg="#dcfce7"
+              icon={<Footprints size={15} color="#10b981" />} iconBg="#dcfce7"
               label="Steps" unit="steps" color="#10b981"
               current={steps} goal={goals.stepsGoal ?? null}
             />
             <GoalRow
-              icon="flame-outline" iconColor="#f59e0b" iconBg="#fef3c7"
+              icon={<Flame size={15} color="#f59e0b" />} iconBg="#fef3c7"
               label="Active Calories" unit="kcal" color="#f59e0b"
               current={activeCalories} goal={goals.activeCaloriesGoal ?? null}
             />
@@ -388,7 +388,7 @@ export function HealthScreen() {
             <View style={styles.cardHeader}>
               <View style={styles.cardTitleRow}>
                 <View style={[styles.iconCircle, { backgroundColor: '#dbeafe' }]}>
-                  <Ionicons name="scale-outline" size={18} color="#3b82f6" />
+                  <Scale size={18} color="#3b82f6" />
                 </View>
                 <Text style={styles.cardTitle}>Weight</Text>
               </View>
@@ -412,7 +412,7 @@ export function HealthScreen() {
             <View style={styles.cardHeader}>
               <View style={styles.cardTitleRow}>
                 <View style={[styles.iconCircle, { backgroundColor: '#dcfce7' }]}>
-                  <Ionicons name="walk-outline" size={18} color="#10b981" />
+                  <Footprints size={18} color="#10b981" />
                 </View>
                 <Text style={styles.cardTitle}>Activity</Text>
               </View>
@@ -446,7 +446,7 @@ export function HealthScreen() {
             <View style={styles.cardHeader}>
               <View style={styles.cardTitleRow}>
                 <View style={[styles.iconCircle, { backgroundColor: '#dcfce7' }]}>
-                  <Ionicons name="nutrition-outline" size={18} color="#10b981" />
+                  <Apple size={18} color="#10b981" />
                 </View>
                 <Text style={styles.cardTitle}>Nutrition</Text>
               </View>
@@ -477,7 +477,7 @@ export function HealthScreen() {
             <View style={styles.workoutsSectionHeader}>
               <View style={styles.cardTitleRow}>
                 <View style={[styles.iconCircle, { backgroundColor: '#fce7f3' }]}>
-                  <Ionicons name="fitness-outline" size={18} color="#ec4899" />
+                  <Activity size={18} color="#ec4899" />
                 </View>
                 <Text style={styles.cardTitle}>Workouts</Text>
               </View>
@@ -501,7 +501,7 @@ export function HealthScreen() {
               onPress={() => { setEditingWorkout(null); setShowWorkout(true); }}
               activeOpacity={0.7}
             >
-              <Ionicons name="add-circle-outline" size={18} color="#6366f1" />
+              <PlusCircle size={18} color="#6366f1" />
               <Text style={styles.addWorkoutText}>Log Workout</Text>
             </TouchableOpacity>
           </View>

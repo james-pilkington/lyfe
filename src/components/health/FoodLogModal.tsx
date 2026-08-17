@@ -12,7 +12,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { X } from 'lucide-react-native';
 import { FoodLog } from '../../types';
 
 interface Props {
@@ -81,7 +81,7 @@ export function FoodLogModal({ visible, current, onClose, onSave }: Props) {
             <View style={styles.header}>
               <Text style={styles.title}>Log Nutrition</Text>
               <TouchableOpacity onPress={onClose} hitSlop={12}>
-                <Ionicons name="close" size={24} color="#64748b" />
+                <X size={24} color="#64748b" />
               </TouchableOpacity>
             </View>
 

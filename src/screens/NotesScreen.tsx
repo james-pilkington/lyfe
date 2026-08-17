@@ -8,7 +8,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { X, PenLine, Hand, Pencil, Plus, Trash2, Minus } from 'lucide-react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   runOnJS,
@@ -133,7 +133,7 @@ function NoteCard({ note, mode, zoomSV, onDragEnd, onTextChange, onDelete }: Not
             {[0, 1, 2].map((i) => <View key={i} style={noteStyles.gripDot} />)}
           </View>
           <TouchableOpacity onPress={() => onDelete(note.id)} hitSlop={10} activeOpacity={0.7}>
-            <Ionicons name="close" size={15} color="rgba(0,0,0,0.4)" />
+            <X size={15} color="rgba(0,0,0,0.4)" />
           </TouchableOpacity>
         </View>
         <TextInput
@@ -459,7 +459,7 @@ export function NotesScreen() {
           {/* Empty-state hint — outside the scaled layer so it stays readable. */}
           {notes.length === 0 && paths.length === 0 && (
             <View style={styles.empty} pointerEvents="none">
-              <Ionicons name="easel-outline" size={52} color="#cbd5e1" />
+              <PenLine size={52} color="#cbd5e1" />
               <Text style={styles.emptyTitle}>Blank canvas</Text>
               <Text style={styles.emptyHint}>
                 {mode === 'draw'
@@ -480,7 +480,7 @@ export function NotesScreen() {
           onPress={() => setMode('select')}
           activeOpacity={0.8}
         >
-          <Ionicons name="hand-right-outline" size={20} color={mode === 'select' ? '#fff' : '#64748b'} />
+          <Hand size={20} color={mode === 'select' ? '#fff' : '#64748b'} />
           <Text style={[styles.toolLabel, mode === 'select' && styles.toolLabelActive]}>Select</Text>
         </TouchableOpacity>
 
@@ -489,12 +489,12 @@ export function NotesScreen() {
           onPress={() => setMode('draw')}
           activeOpacity={0.8}
         >
-          <Ionicons name="pencil-outline" size={20} color={mode === 'draw' ? '#fff' : '#64748b'} />
+          <Pencil size={20} color={mode === 'draw' ? '#fff' : '#64748b'} />
           <Text style={[styles.toolLabel, mode === 'draw' && styles.toolLabelActive]}>Draw</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.addBtn} onPress={addNote} activeOpacity={0.8}>
-          <Ionicons name="add" size={20} color="#fff" />
+          <Plus size={20} color="#fff" />
           <Text style={styles.addBtnText}>Note</Text>
         </TouchableOpacity>
 
@@ -504,7 +504,7 @@ export function NotesScreen() {
             onPress={() => { if (user) Promise.all(paths.map((s) => deleteStrokeDoc(user.uid, s.id))); }}
             activeOpacity={0.8}
           >
-            <Ionicons name="trash-outline" size={18} color="#ef4444" />
+            <Trash2 size={18} color="#ef4444" />
           </TouchableOpacity>
         )}
 
@@ -513,11 +513,11 @@ export function NotesScreen() {
       {/* ── Zoom buttons ─────────────────────────────────────────────── */}
       <View style={[styles.zoomGroup, { bottom: insets.bottom + 16 }]}>
         <TouchableOpacity style={styles.zoomBtn} onPress={zoomIn} disabled={zoom >= ZOOM_MAX} activeOpacity={0.8}>
-          <Ionicons name="add" size={18} color={zoom >= ZOOM_MAX ? '#cbd5e1' : '#64748b'} />
+          <Plus size={18} color={zoom >= ZOOM_MAX ? '#cbd5e1' : '#64748b'} />
         </TouchableOpacity>
         <View style={styles.zoomDivider} />
         <TouchableOpacity style={styles.zoomBtn} onPress={zoomOut} disabled={zoom <= ZOOM_MIN} activeOpacity={0.8}>
-          <Ionicons name="remove" size={18} color={zoom <= ZOOM_MIN ? '#cbd5e1' : '#64748b'} />
+          <Minus size={18} color={zoom <= ZOOM_MIN ? '#cbd5e1' : '#64748b'} />
         </TouchableOpacity>
       </View>
 

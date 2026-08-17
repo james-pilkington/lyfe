@@ -8,7 +8,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { CheckCircle2, Calendar, Activity, Bike, Dumbbell, BarChart2 } from 'lucide-react-native';
 import { BarChart, LineChart } from 'react-native-chart-kit';
 import Svg, { Circle, Line as SvgLine, Path, Text as SvgText } from 'react-native-svg';
 import type { Timestamp } from 'firebase/firestore';
@@ -62,12 +62,12 @@ function chunk<T>(arr: T[], size: number): T[][] {
 // ── Generic card ──────────────────────────────────────────────────────────────
 function SectionCard({
   title, icon, children,
-}: { title: string; icon: keyof typeof Ionicons.glyphMap; children: React.ReactNode }) {
+}: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
     <View style={card.wrap}>
       <View style={card.header}>
         <View style={card.iconCircle}>
-          <Ionicons name={icon} size={16} color="#6366f1" />
+          {icon}
         </View>
         <Text style={card.title}>{title}</Text>
       </View>
@@ -88,7 +88,7 @@ function StatChip({ label, value }: { label: string; value: string | number }) {
 function EmptyState({ message }: { message: string }) {
   return (
     <View style={empt.wrap}>
-      <Ionicons name="bar-chart-outline" size={32} color="#cbd5e1" />
+      <BarChart2 size={32} color="#cbd5e1" />
       <Text style={empt.txt}>{message}</Text>
     </View>
   );
@@ -547,7 +547,7 @@ export function DataScreen() {
     <ScrollView style={styles.root} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
 
       {/* ── Productivity ─────────────────────────────────── */}
-      <SectionCard title="Productivity" icon="checkmark-done-circle-outline">
+      <SectionCard title="Productivity" icon={<CheckCircle2 size={16} color="#6366f1" />}>
         <View style={styles.statRow}>
           <StatChip label="Completed" value={taskStats.done} />
           <StatChip label="Remaining" value={taskStats.todo} />
@@ -570,7 +570,7 @@ export function DataScreen() {
       </SectionCard>
 
       {/* ── Habits calendar ───────────────────────────────── */}
-      <SectionCard title="Habits" icon="calendar-outline">
+      <SectionCard title="Habits" icon={<Calendar size={16} color="#6366f1" />}>
         {habits.length === 0 ? (
           <EmptyState message="No habits yet. Add habits to visualise your streaks here." />
         ) : (
@@ -608,7 +608,7 @@ export function DataScreen() {
       </SectionCard>
 
       {/* ── Weight ───────────────────────────────────────── */}
-      <SectionCard title="Weight" icon="fitness-outline">
+      <SectionCard title="Weight" icon={<Activity size={16} color="#6366f1" />}>
         {!weightChartData ? (
           <EmptyState message="Log your weight to track progress over time." />
         ) : (
@@ -635,7 +635,7 @@ export function DataScreen() {
 
       {/* ── Cardio progress (dual-axis) ────────────────────── */}
       {availableCardioTypes.length > 0 && (
-        <SectionCard title={`${selectedCardioType} Progress`} icon="bicycle-outline">
+        <SectionCard title={`${selectedCardioType} Progress`} icon={<Bike size={16} color="#6366f1" />}>
           {/* Cardio type selector */}
           {availableCardioTypes.length > 1 && (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }}>
@@ -688,7 +688,7 @@ export function DataScreen() {
 
       {/* ── Strength ─────────────────────────────────────── */}
       {strengthExercisesData && (
-        <SectionCard title="Strength" icon="barbell-outline">
+        <SectionCard title="Strength" icon={<Dumbbell size={16} color="#6366f1" />}>
           {/* Exercise selector */}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 12 }}>
             <View style={{ flexDirection: 'row', gap: 8 }}>

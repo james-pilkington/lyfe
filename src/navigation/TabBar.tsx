@@ -7,25 +7,24 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Home, Timer, CheckCircle2, Heart, BarChart2, Grid, FileText, LucideIcon } from 'lucide-react-native';
 
 export type TabId = 'home' | 'productivity' | 'habits' | 'health' | 'data' | 'links' | 'notes';
 
 interface TabConfig {
   id: TabId;
   label: string;
-  icon: React.ComponentProps<typeof Ionicons>['name'];
-  iconOutline: React.ComponentProps<typeof Ionicons>['name'];
+  Icon: LucideIcon;
 }
 
 const TABS: TabConfig[] = [
-  { id: 'home',         label: 'Home',         icon: 'home',                      iconOutline: 'home-outline' },
-  { id: 'productivity', label: 'Productivity',  icon: 'timer',                     iconOutline: 'timer-outline' },
-  { id: 'habits',       label: 'Habits',        icon: 'checkmark-done-circle',     iconOutline: 'checkmark-done-circle-outline' },
-  { id: 'health',       label: 'Health',        icon: 'heart',                     iconOutline: 'heart-outline' },
-  { id: 'data',         label: 'Data',          icon: 'stats-chart',               iconOutline: 'stats-chart-outline' },
-  { id: 'links',        label: 'Links',         icon: 'apps',                      iconOutline: 'apps-outline' },
-  { id: 'notes',        label: 'Notes',         icon: 'document-text',             iconOutline: 'document-text-outline' },
+  { id: 'home',         label: 'Home',         Icon: Home         },
+  { id: 'productivity', label: 'Productivity',  Icon: Timer        },
+  { id: 'habits',       label: 'Habits',        Icon: CheckCircle2 },
+  { id: 'health',       label: 'Health',        Icon: Heart        },
+  { id: 'data',         label: 'Data',          Icon: BarChart2    },
+  { id: 'links',        label: 'Links',         Icon: Grid         },
+  { id: 'notes',        label: 'Notes',         Icon: FileText     },
 ];
 
 // Minimum width that comfortably fits any label. On wide screens (tablet/web)
@@ -58,10 +57,10 @@ export function TabBar({ activeTab, onChange }: Props) {
               onPress={() => onChange(tab.id)}
               activeOpacity={0.7}
             >
-              <Ionicons
-                name={isActive ? tab.icon : tab.iconOutline}
+              <tab.Icon
                 size={22}
                 color={isActive ? INDIGO : MUTED}
+                strokeWidth={isActive ? 2.5 : 1.75}
               />
               <Text
                 style={[styles.label, isActive && styles.labelActive]}

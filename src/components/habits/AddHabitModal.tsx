@@ -11,7 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { X, CheckCircle, Zap, Dumbbell, Bike, LucideIcon } from 'lucide-react-native';
 
 interface Props {
   visible: boolean;
@@ -73,7 +73,7 @@ export function AddHabitModal({ visible, onClose, onAdd }: Props) {
             <View style={styles.header}>
               <Text style={styles.title}>New Habit</Text>
               <TouchableOpacity onPress={onClose} hitSlop={12}>
-                <Ionicons name="close" size={24} color="#64748b" />
+                <X size={24} color="#64748b" />
               </TouchableOpacity>
             </View>
 
@@ -96,13 +96,13 @@ export function AddHabitModal({ visible, onClose, onAdd }: Props) {
             <View style={styles.segmentRow}>
               <SegmentButton
                 label="Simple"
-                iconName="checkmark-circle-outline"
+                Icon={CheckCircle}
                 active={type === 'boolean'}
                 onPress={() => setType('boolean')}
               />
               <SegmentButton
                 label="Workout Linked"
-                iconName="flash-outline"
+                Icon={Zap}
                 active={type === 'linked_workout'}
                 onPress={() => setType('linked_workout')}
               />
@@ -115,13 +115,13 @@ export function AddHabitModal({ visible, onClose, onAdd }: Props) {
                 <View style={styles.segmentRow}>
                   <SegmentButton
                     label="Strength"
-                    iconName="barbell-outline"
+                    Icon={Dumbbell}
                     active={workoutType === 'strength'}
                     onPress={() => setWorkoutType('strength')}
                   />
                   <SegmentButton
                     label="Cardio"
-                    iconName="bicycle-outline"
+                    Icon={Bike}
                     active={workoutType === 'cardio'}
                     onPress={() => setWorkoutType('cardio')}
                   />
@@ -160,18 +160,18 @@ export function AddHabitModal({ visible, onClose, onAdd }: Props) {
 
 interface SegmentButtonProps {
   label: string;
-  iconName: React.ComponentProps<typeof Ionicons>['name'];
+  Icon: LucideIcon;
   active: boolean;
   onPress: () => void;
 }
 
-function SegmentButton({ label, iconName, active, onPress }: SegmentButtonProps) {
+function SegmentButton({ label, Icon, active, onPress }: SegmentButtonProps) {
   return (
     <TouchableOpacity
       style={[styles.segBtn, active && styles.segBtnActive]}
       onPress={onPress}
     >
-      <Ionicons name={iconName} size={16} color={active ? '#fff' : '#64748b'} />
+      <Icon size={16} color={active ? '#fff' : '#64748b'} />
       <Text style={[styles.segBtnText, active && styles.segBtnTextActive]}>{label}</Text>
     </TouchableOpacity>
   );

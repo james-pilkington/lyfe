@@ -10,7 +10,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { X } from 'lucide-react-native';
 import { EXERCISE_CATALOGUE, EXERCISE_TO_MUSCLE } from '../../data/exerciseCatalogue';
 
 export interface LastUsed { weight: number; reps: number; }
@@ -62,7 +62,7 @@ export function ExercisePicker({ visible, historyMap, onSelect, onClose }: Props
             <View style={styles.headerRow}>
               <Text style={styles.title}>Select Exercise</Text>
               <TouchableOpacity onPress={onClose} hitSlop={12}>
-                <Ionicons name="close" size={24} color="#64748b" />
+                <X size={24} color="#64748b" />
               </TouchableOpacity>
             </View>
             <TextInput

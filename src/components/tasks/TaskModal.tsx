@@ -14,7 +14,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { X, ChevronLeft, ChevronRight, XCircle, Trash2 } from 'lucide-react-native';
 import { Timestamp } from 'firebase/firestore';
 import { Task, TaskPriority, RecurringInterval } from '../../types';
 
@@ -101,11 +101,11 @@ function MiniCalendar({
       {/* Month navigation */}
       <View style={cal.nav}>
         <TouchableOpacity onPress={() => navMonth(-1)} hitSlop={10}>
-          <Ionicons name="chevron-back" size={18} color="#0f172a" />
+          <ChevronLeft size={18} color="#0f172a" />
         </TouchableOpacity>
         <Text style={cal.monthLabel}>{MONTH_NAMES[viewMonth]} {viewYear}</Text>
         <TouchableOpacity onPress={() => navMonth(1)} hitSlop={10}>
-          <Ionicons name="chevron-forward" size={18} color="#0f172a" />
+          <ChevronRight size={18} color="#0f172a" />
         </TouchableOpacity>
       </View>
 
@@ -143,7 +143,7 @@ function MiniCalendar({
       {/* Clear */}
       {value && (
         <TouchableOpacity style={cal.clearRow} onPress={() => onChange(null)}>
-          <Ionicons name="close-circle-outline" size={14} color="#64748b" />
+          <XCircle size={14} color="#64748b" />
           <Text style={cal.clearText}>Clear date</Text>
         </TouchableOpacity>
       )}
@@ -261,7 +261,7 @@ export function TaskModal({ visible, editTask, existingCategories, onClose, onSa
             <View style={styles.header}>
               <Text style={styles.headerTitle}>{isEditMode ? 'Edit Task' : 'New Task'}</Text>
               <TouchableOpacity onPress={onClose} hitSlop={12}>
-                <Ionicons name="close" size={24} color="#64748b" />
+                <X size={24} color="#64748b" />
               </TouchableOpacity>
             </View>
 
@@ -388,7 +388,7 @@ export function TaskModal({ visible, editTask, existingCategories, onClose, onSa
             <View style={styles.actions}>
               {isEditMode && onDelete && (
                 <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete} disabled={loading}>
-                  <Ionicons name="trash-outline" size={18} color="#ef4444" />
+                  <Trash2 size={18} color="#ef4444" />
                 </TouchableOpacity>
               )}
               <TouchableOpacity style={styles.cancelBtn} onPress={onClose} disabled={loading}>

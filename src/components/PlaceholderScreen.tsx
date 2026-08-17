@@ -1,9 +1,8 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 
 interface Props {
-  iconName: React.ComponentProps<typeof Ionicons>['name'];
+  icon: React.ReactNode;
   title: string;
   description: string;
   features: string[];
@@ -13,11 +12,11 @@ interface Props {
  * Shared skeleton shown for each section before its real content is built.
  * Replace this component's usage in each screen file as modules are developed.
  */
-export function PlaceholderScreen({ iconName, title, description, features }: Props) {
+export function PlaceholderScreen({ icon, title, description, features }: Props) {
   return (
     <View style={styles.container}>
       <View style={styles.iconCircle}>
-        <Ionicons name={iconName} size={36} color="#6366f1" />
+        {icon}
       </View>
 
       <Text style={styles.title}>{title}</Text>

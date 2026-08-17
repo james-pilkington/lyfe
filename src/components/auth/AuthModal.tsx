@@ -13,7 +13,8 @@ import {
 } from 'react-native';
 import * as Google from 'expo-auth-session/providers/google';
 import * as WebBrowser from 'expo-web-browser';
-import { AntDesign, Ionicons } from '@expo/vector-icons';
+import { AntDesign } from '@expo/vector-icons';
+import { X } from 'lucide-react-native';
 import {
   signInWithEmail,
   signUpWithEmail,
@@ -154,7 +155,7 @@ export function AuthModal({ visible, initialTab = 'login', onClose }: Props) {
                 {tab === 'login' ? 'Welcome back' : 'Create account'}
               </Text>
               <TouchableOpacity onPress={onClose} hitSlop={12}>
-                <Ionicons name="close" size={24} color="#64748b" />
+                <X size={24} color="#64748b" />
               </TouchableOpacity>
             </View>
 

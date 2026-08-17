@@ -11,7 +11,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { X, Dumbbell, Bike, ChevronRight, Trash2, Plus, PlusCircle, MinusCircle, LucideIcon } from 'lucide-react-native';
 import { Timestamp } from 'firebase/firestore';
 import { Workout, CardioData, StrengthExercise } from '../../types';
 import { getRecentStrengthWorkouts } from '../../services/workouts.service';
@@ -260,7 +260,7 @@ export function WorkoutModal({ visible, date, userId, editWorkout, onClose, onSa
                   {isEditMode ? 'Edit Workout' : 'Log Workout'}
                 </Text>
                 <TouchableOpacity onPress={onClose} hitSlop={12}>
-                  <Ionicons name="close" size={24} color="#64748b" />
+                  <X size={24} color="#64748b" />
                 </TouchableOpacity>
               </View>
             </View>
@@ -276,13 +276,13 @@ export function WorkoutModal({ visible, date, userId, editWorkout, onClose, onSa
               <Text style={styles.fieldLabel}>Type</Text>
               <View style={styles.typeRow}>
                 <TypeBtn
-                  label="Strength" iconName="barbell-outline"
+                  label="Strength" Icon={Dumbbell}
                   active={workoutType === 'strength'}
                   onPress={() => !isEditMode && setWorkoutType('strength')}
                   disabled={isEditMode}
                 />
                 <TypeBtn
-                  label="Cardio" iconName="bicycle-outline"
+                  label="Cardio" Icon={Bike}
                   active={workoutType === 'cardio'}
                   onPress={() => !isEditMode && setWorkoutType('cardio')}
                   disabled={isEditMode}
@@ -363,7 +363,7 @@ export function WorkoutModal({ visible, date, userId, editWorkout, onClose, onSa
                         <Text style={styles.exerciseNum}>Exercise {exIdx + 1}</Text>
                         {exercises.length > 1 && (
                           <TouchableOpacity onPress={() => removeExercise(exIdx)} hitSlop={8}>
-                            <Ionicons name="trash-outline" size={16} color="#94a3b8" />
+                            <Trash2 size={16} color="#94a3b8" />
                           </TouchableOpacity>
                         )}
                       </View>
@@ -392,7 +392,7 @@ export function WorkoutModal({ visible, date, userId, editWorkout, onClose, onSa
                         ) : (
                           <Text style={styles.pickerPlaceholder}>Tap to select exercise…</Text>
                         )}
-                        <Ionicons name="chevron-forward" size={16} color="#94a3b8" />
+                        <ChevronRight size={16} color="#94a3b8" />
                       </TouchableOpacity>
 
                       {/* Sets */}
@@ -422,21 +422,21 @@ export function WorkoutModal({ visible, date, userId, editWorkout, onClose, onSa
                           </View>
                           {ex.sets.length > 1 && (
                             <TouchableOpacity onPress={() => removeSet(exIdx, sIdx)} hitSlop={8} style={styles.removeSet}>
-                              <Ionicons name="remove-circle-outline" size={20} color="#94a3b8" />
+                              <MinusCircle size={20} color="#94a3b8" />
                             </TouchableOpacity>
                           )}
                         </View>
                       ))}
 
                       <TouchableOpacity style={styles.addSetBtn} onPress={() => addSet(exIdx)}>
-                        <Ionicons name="add" size={14} color="#6366f1" />
+                        <Plus size={14} color="#6366f1" />
                         <Text style={styles.addSetText}>Add Set</Text>
                       </TouchableOpacity>
                     </View>
                   ))}
 
                   <TouchableOpacity style={styles.addExerciseBtn} onPress={addExercise}>
-                    <Ionicons name="add-circle-outline" size={18} color="#6366f1" />
+                    <PlusCircle size={18} color="#6366f1" />
                     <Text style={styles.addExerciseText}>Add Exercise</Text>
                   </TouchableOpacity>
                 </>
@@ -480,10 +480,10 @@ export function WorkoutModal({ visible, date, userId, editWorkout, onClose, onSa
 // ── Type button ───────────────────────────────────────────────────────────────
 
 function TypeBtn({
-  label, iconName, active, onPress, disabled,
+  label, Icon, active, onPress, disabled,
 }: {
   label: string;
-  iconName: React.ComponentProps<typeof Ionicons>['name'];
+  Icon: LucideIcon;
   active: boolean;
   onPress: () => void;
   disabled?: boolean;
@@ -494,7 +494,7 @@ function TypeBtn({
       onPress={onPress}
       disabled={disabled}
     >
-      <Ionicons name={iconName} size={16} color={active ? '#fff' : '#64748b'} />
+      <Icon size={16} color={active ? '#fff' : '#64748b'} />
       <Text style={[styles.typeBtnText, active && styles.typeBtnTextActive]}>{label}</Text>
     </TouchableOpacity>
   );

@@ -11,7 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Trash2 } from 'lucide-react-native';
 import { LinkSection } from '../../types';
 
 interface Props {
@@ -84,7 +84,7 @@ export function SectionModal({ visible, editSection, onClose, onSave, onDelete }
             <View style={styles.actions}>
               {isEdit && onDelete && (
                 <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete} disabled={loading}>
-                  <Ionicons name="trash-outline" size={18} color="#ef4444" />
+                  <Trash2 size={18} color="#ef4444" />
                 </TouchableOpacity>
               )}
               <TouchableOpacity style={styles.cancelBtn} onPress={onClose} disabled={loading}>

@@ -15,7 +15,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { X, Folder, Trash2 } from 'lucide-react-native';
 import { WorkLink, LinkSection } from '../../types';
 
 interface Props {
@@ -138,7 +138,7 @@ export function LinkModal({
                 {isEditMode ? `Edit ${typeLabel}` : `New ${typeLabel}`}
               </Text>
               <TouchableOpacity onPress={onClose} hitSlop={12}>
-                <Ionicons name="close" size={24} color="#64748b" />
+                <X size={24} color="#64748b" />
               </TouchableOpacity>
             </View>
 
@@ -152,7 +152,7 @@ export function LinkModal({
               {allowFolder && !isEditMode && (
                 <View style={styles.toggleRow}>
                   <View style={styles.toggleLeft}>
-                    <Ionicons name="folder-outline" size={18} color="#6366f1" />
+                    <Folder size={18} color="#6366f1" />
                     <Text style={styles.toggleLabel}>Make this a folder</Text>
                   </View>
                   <Switch
@@ -269,7 +269,7 @@ export function LinkModal({
             <View style={styles.actions}>
               {isEditMode && onDelete && (
                 <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete} disabled={loading}>
-                  <Ionicons name="trash-outline" size={18} color="#ef4444" />
+                  <Trash2 size={18} color="#ef4444" />
                 </TouchableOpacity>
               )}
               <TouchableOpacity style={styles.cancelBtn} onPress={onClose} disabled={loading}>

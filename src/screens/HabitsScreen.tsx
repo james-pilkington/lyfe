@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Zap, Trash2, ChevronLeft, ChevronRight, CheckCircle2, PlusCircle, Check } from 'lucide-react-native';
 import { Timestamp } from 'firebase/firestore';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
@@ -105,14 +105,14 @@ function HabitCard({ habit, color, days, today, isCompleted, isToggling, onToggl
         <View style={styles.cardActions}>
           {isLinked && (
             <View style={[styles.badge, { borderColor: color }]}>
-              <Ionicons name="flash-outline" size={11} color={color} />
+              <Zap size={11} color={color} />
               <Text style={[styles.badgeText, { color }]}>
                 {habit.linkedWorkoutType}
               </Text>
             </View>
           )}
           <TouchableOpacity onPress={onDelete} hitSlop={8}>
-            <Ionicons name="trash-outline" size={16} color="#94a3b8" />
+            <Trash2 size={16} color="#94a3b8" />
           </TouchableOpacity>
         </View>
       </View>
@@ -153,7 +153,7 @@ function HabitCard({ habit, color, days, today, isCompleted, isToggling, onToggl
                 {spinning ? (
                   <ActivityIndicator size="small" color={color} style={styles.spinnerScale} />
                 ) : completed ? (
-                  <Ionicons name={isLinked ? 'flash' : 'checkmark'} size={14} color="#fff" />
+                  isLinked ? <Zap size={14} color="#fff" /> : <Check size={14} color="#fff" />
                 ) : null}
               </View>
             </TouchableOpacity>
@@ -282,11 +282,11 @@ export function HabitsScreen() {
       {/* ── Week navigator ───────────────────────────────── */}
       <View style={styles.weekNav}>
         <TouchableOpacity onPress={() => shiftWeek(-1)} hitSlop={12} style={styles.navBtn}>
-          <Ionicons name="chevron-back" size={20} color="#0f172a" />
+          <ChevronLeft size={20} color="#0f172a" />
         </TouchableOpacity>
         <Text style={styles.weekLabel}>{formatWeekRange(weekStart)}</Text>
         <TouchableOpacity onPress={() => shiftWeek(1)} hitSlop={12} style={styles.navBtn}>
-          <Ionicons name="chevron-forward" size={20} color="#0f172a" />
+          <ChevronRight size={20} color="#0f172a" />
         </TouchableOpacity>
       </View>
 
@@ -303,7 +303,7 @@ export function HabitsScreen() {
         >
           {habits.length === 0 ? (
             <View style={styles.empty}>
-              <Ionicons name="checkmark-done-circle-outline" size={72} color="#cbd5e1" />
+              <CheckCircle2 size={72} color="#cbd5e1" />
               <Text style={styles.emptyTitle}>No habits yet</Text>
               <Text style={styles.emptySubtitle}>
                 Add your first habit to start building better daily routines.
@@ -331,7 +331,7 @@ export function HabitsScreen() {
             onPress={() => setShowAdd(true)}
             activeOpacity={0.7}
           >
-            <Ionicons name="add-circle-outline" size={20} color="#6366f1" />
+            <PlusCircle size={20} color="#6366f1" />
             <Text style={styles.addBtnText}>Add Habit</Text>
           </TouchableOpacity>
         </ScrollView>

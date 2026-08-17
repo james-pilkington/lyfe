@@ -12,7 +12,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Scale, Footprints, Flame, X } from 'lucide-react-native';
 
 export interface Goals {
   targetWeight?: number;
@@ -32,15 +32,14 @@ interface GoalField {
   label: string;
   unit: string;
   placeholder: string;
-  icon: string;
-  iconColor: string;
+  icon: React.ReactNode;
   iconBg: string;
 }
 
 const GOAL_FIELDS: GoalField[] = [
-  { key: 'targetWeight',       label: 'Weight Goal',         unit: 'lbs',  placeholder: 'e.g. 160',    icon: 'scale-outline',    iconColor: '#3b82f6', iconBg: '#dbeafe' },
-  { key: 'stepsGoal',          label: 'Daily Steps Goal',    unit: 'steps',placeholder: 'e.g. 10000',  icon: 'walk-outline',     iconColor: '#10b981', iconBg: '#dcfce7' },
-  { key: 'activeCaloriesGoal', label: 'Active Calories Goal',unit: 'kcal', placeholder: 'e.g. 600',    icon: 'flame-outline',    iconColor: '#f59e0b', iconBg: '#fef3c7' },
+  { key: 'targetWeight',       label: 'Weight Goal',         unit: 'lbs',  placeholder: 'e.g. 160',    icon: <Scale size={16} color="#3b82f6" />,      iconBg: '#dbeafe' },
+  { key: 'stepsGoal',          label: 'Daily Steps Goal',    unit: 'steps',placeholder: 'e.g. 10000',  icon: <Footprints size={16} color="#10b981" />,  iconBg: '#dcfce7' },
+  { key: 'activeCaloriesGoal', label: 'Active Calories Goal',unit: 'kcal', placeholder: 'e.g. 600',    icon: <Flame size={16} color="#f59e0b" />,       iconBg: '#fef3c7' },
 ];
 
 export function GoalsModal({ visible, current, onClose, onSave }: Props) {
@@ -98,7 +97,7 @@ export function GoalsModal({ visible, current, onClose, onSave }: Props) {
             <View style={styles.header}>
               <Text style={styles.title}>Edit Goals</Text>
               <TouchableOpacity onPress={onClose} hitSlop={12}>
-                <Ionicons name="close" size={24} color="#64748b" />
+                <X size={24} color="#64748b" />
               </TouchableOpacity>
             </View>
 
@@ -107,7 +106,7 @@ export function GoalsModal({ visible, current, onClose, onSave }: Props) {
                 <View key={f.key} style={styles.fieldBlock}>
                   <View style={styles.fieldLabelRow}>
                     <View style={[styles.iconCircle, { backgroundColor: f.iconBg }]}>
-                      <Ionicons name={f.icon as any} size={16} color={f.iconColor} />
+                      {f.icon}
                     </View>
                     <Text style={styles.fieldLabel}>{f.label}</Text>
                     <Text style={styles.unitHint}>{f.unit}</Text>
